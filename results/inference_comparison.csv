@@ -1,0 +1,11 @@
+label,dev_estimate,dev_ci_low,dev_ci_high,dev_p,holdout_estimate,holdout_ci_low,holdout_ci_high,holdout_p,same_sign,dev_significant,holdout_significant,holdout_ci_width_ratio,holdout_est_in_dev_ci,diff_z
+Intercept,-21.3,-25.5,-17.1,2.37e-23,-18.6,-25.3,-12,3.9e-08,TRUE,TRUE,TRUE,1.58,TRUE,0.672
+Incumbent (vs. challenger),1.23,0.613,1.86,9.99e-05,1.53,0.451,2.6,0.00538,TRUE,TRUE,TRUE,1.73,TRUE,0.458
+Open-seat candidate (vs. challenger),0.294,-0.381,0.968,0.394,0.34,-0.783,1.46,0.553,TRUE,FALSE,FALSE,1.67,TRUE,0.0699
+Republican (vs. Democrat),0.777,0.0885,1.47,0.027,-0.304,-1.4,0.794,0.588,FALSE,TRUE,FALSE,1.59,FALSE,-1.63
+Female,0.00382,-0.508,0.516,0.988,-0.656,-1.57,0.26,0.16,FALSE,FALSE,FALSE,1.79,FALSE,-1.23
+Own-party presidential vote share (+10 points),0.899,0.668,1.13,2.63e-14,0.603,0.181,1.03,0.00513,TRUE,TRUE,TRUE,1.83,FALSE,-1.2
+Total receipts (doubling),0.308,0.0935,0.522,0.00486,0.541,0.244,0.838,0.000356,TRUE,TRUE,TRUE,1.39,FALSE,1.25
+PAC contributions (doubling),0.489,0.332,0.647,1.13e-09,0.163,0.0546,0.271,0.00318,TRUE,TRUE,TRUE,0.687,FALSE,-3.35
+Self-funding (doubling),-0.083,-0.131,-0.0345,0.000786,-0.0319,-0.11,0.0458,0.421,TRUE,TRUE,FALSE,1.6,FALSE,1.09
+Ideological extremity (|CFscore|),0.134,-0.833,1.1,0.786,0.794,-0.768,2.36,0.319,TRUE,FALSE,FALSE,1.62,TRUE,0.704

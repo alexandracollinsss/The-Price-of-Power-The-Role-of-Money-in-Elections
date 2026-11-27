@@ -23,6 +23,9 @@ metrics are shared.
 | `code/pipeline_functions.R` | Feature building, preprocessing, and model fitting used by `04_prediction.R` |
 | `code/04_prediction.R` | Trains, tunes, and compares the prediction models with cross-validation, and saves the final pipeline (Section 6) |
 | `code/06_prediction_figures.R` | Makes Figure 6.1 from the saved Section 6 results |
+| `code/07_holdout_prediction.R` | Part 2, Section 2: applies the saved Part 1 pipelines to the holdout once and reports the same metrics |
+| `code/inference_functions.R` | Part 2, Section 3: the logistic regression used for inference, chosen on development data only |
+| `code/08_inference.R` | Part 2, Section 3(a)-(b): fits that regression on the development data and, given the holdout path, on the holdout |
 | `data/dime_transformed.csv` | Development data: 1,839 candidates |
 | `data/split/split_assignments.csv` | Each candidate ID's assignment: `dev`, `holdout`, `removed_duplicate`, or `removed_outcome_error` |
 | `data/split/holdout_md5.txt` | Checksum to confirm the holdout is unchanged in Part 2 |
@@ -52,6 +55,15 @@ Rscript code/06_prediction_figures.R
 ```
 
 `05_exploration` writes its figures and tables to the project folder; the other scripts write to `results/`.
+
+**Part 2.** `Rscript code/08_inference.R` fits the inference model on the development data. The holdout steps
+are run once by one team member, with no AI tool open on the holdout folder, passing the holdout's location.
+Both scripts check the holdout's checksum first and save only summary results:
+
+```bash
+Rscript code/07_holdout_prediction.R /path/to/house2022_holdout.csv
+Rscript code/08_inference.R /path/to/house2022_holdout.csv
+```
 
 `01_clean.R` and `02_split.R` rebuild the development data from the original DIME file. They
 also recreate the holdout in `data/holdout/`, so only run them if necessary, and move the holdout and

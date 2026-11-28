@@ -127,7 +127,6 @@ if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("gridExtra",
          title = "Standard vs bootstrap confidence intervals (development data)") +
     theme_minimal(base_size = 10) + theme(legend.position = "bottom", strip.text = element_text(face = "bold"))
   ggsave("results/fig_bootstrap_forest.png", p, width = 10, height = 6, dpi = 200, bg = "white")
-  cat("\nSaved figures to results/\n")
 } else {
   message("ggplot2 and/or gridExtra not installed: skipping figures. Run install.packages(c('ggplot2','gridExtra')).")
 }

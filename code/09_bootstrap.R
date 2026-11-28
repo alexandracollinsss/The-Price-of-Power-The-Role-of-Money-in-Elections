@@ -1,6 +1,5 @@
-# MS&E 226 Project Part 2 -- Section 3(c): bootstrap confidence intervals (development data only).
+# Section 3(c): bootstrap confidence intervals (development data only).
 # Uses the same fixed specification as 3(a) (code/inference_functions.R).
-#   Rscript code/09_bootstrap.R        (or source("code/09_bootstrap.R") from the project root)
 # Resamples the 1,793 Democratic and Republican development candidates with replacement, refits
 # the logistic regression each time, and takes the 2.5th and 97.5th percentiles of each coefficient.
 # The development median used to fill missing district vote share stays fixed (same specification).
@@ -11,7 +10,6 @@
 #   fig_bootstrap_table.png              the comparison table as an image
 #   fig_bootstrap_diagnostics.png        the diagnostics table as an image
 #   fig_bootstrap_forest.png             Standard vs bootstrap intervals, side by side
-# The figures need the ggplot2 and gridExtra packages; if they are missing, the figures are skipped.
 
 source("code/inference_functions.R")
 options(width = 200)
@@ -23,7 +21,7 @@ pres_median <- dev_pres_median()
 dev <- build_inference_data(fread("data/dime_transformed.csv", showProgress = FALSE), pres_median)
 n <- nrow(dev)
 
-fd <- fit_inference(dev)               # standard regression output , as in 3(a)
+fd <- fit_inference(dev)               # standard regression output , as in 3(a); fitted_development
 terms <- fd$table$term
 
 fit_coefs <- function(d) {
@@ -36,7 +34,7 @@ boot <- t(replicate(B, fit_coefs(dev[sample.int(n, n, replace = TRUE)])))
 cat(sprintf("Bootstrap replicates: %d; replicates with NA coefficients: %d\n", B, sum(!complete.cases(boot))))
 
 q <- apply(boot, 2, quantile, probs = c(0.025, 0.975), na.rm = TRUE)
-cmp <- data.table(
+cmp <- data.table( # for comparison 
   label = fd$table$label,
   estimate = fd$table$estimate,
   std_se = fd$table$se, boot_se = apply(boot, 2, sd, na.rm = TRUE),
@@ -55,7 +53,6 @@ dir.create("results", showWarnings = FALSE)
 fwrite(cmp_out, "results/inference_bootstrap.csv")
 
 # ---- Diagnostics: why do the intervals differ? ----------------------------------------------
-# log2_pac == 0 means no PAC money (negative totals were set to 0 when the variable was built).
 zero_pac   <- dev$log2_pac == 0
 challenger <- dev$incumbent == 0 & dev$open_seat == 0
 diag <- data.table(
@@ -134,4 +131,3 @@ if (requireNamespace("ggplot2", quietly = TRUE) && requireNamespace("gridExtra",
 } else {
   message("ggplot2 and/or gridExtra not installed: skipping figures. Run install.packages(c('ggplot2','gridExtra')).")
 }
-cat("\nDone.\n")

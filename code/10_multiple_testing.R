@@ -85,4 +85,3 @@ if (requireNamespace("gridExtra", quietly = TRUE)) {
 } else {
   message("gridExtra not installed: skipping figure. Run install.packages('gridExtra').")
 }
-cat("\nDone.\n")

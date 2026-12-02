@@ -1,0 +1,12 @@
+section,item,value,low_std,high_std,low_boot,high_boot
+combined_money,Combined doubling: log-odds,0.796661942563396,0.621430630975323,0.971893254151469,0.581324249090506,1.16845834077707
+combined_money,Combined doubling: odds ratio,2.21812433044747,1.86158938513006,2.64294348937713,1.78840515723944,3.2170292507704
+odds_to_probability,district_plus10 from 0.05,0.114503750314149,,,,
+odds_to_probability,money_doubling from 0.05,0.104539133426819,,,,
+odds_to_probability,district_plus10 from 0.25,0.450236804531766,,,,
+odds_to_probability,money_doubling from 0.25,0.425080774236221,,,,
+odds_to_probability,district_plus10 from 0.5,0.710723057217757,,,,
+odds_to_probability,money_doubling from 0.5,0.689259985843694,,,,
+primary_result,lost primary candidates/winners/median receipts,109172.43,643,0,0,
+primary_result,no primary result candidates/winners/median receipts,28476,463,2,0,
+primary_result,won primary candidates/winners/median receipts,389697.69,301,61,10850,
